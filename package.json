@@ -1,5 +1,5 @@
 {
-  "name": "safe-map-set",
+  "name": "@mcollina/safe-map-set",
   "version": "0.1.0",
   "description": "DoS-resistant Map/Set wrappers that salt integer keys with an invertible per-instance XOR",
   "type": "module",
@@ -9,8 +9,16 @@
   "scripts": {
     "test": "node --experimental-strip-types --test",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run build && npm test"
   },
+  "files": [
+    "src/**/*.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./src/index.ts"
   },
@@ -22,7 +30,11 @@
     "set"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "neostandard": "^0.14.1",
     "typescript": "^6.0.3",

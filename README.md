@@ -73,6 +73,29 @@ npm run lint
 npm run lint:fix
 ```
 
+## Releasing
+
+Publishing is a tag-triggered GitHub Actions workflow (`.github/workflows/release.yml`).
+To cut a release:
+
+```sh
+# 1. bump the version (the tag must match package.json)
+npm version patch  # or minor / major
+
+# 2. push the commit and the tag
+git push --follow-tags
+```
+
+The workflow validates the tag matches `package.json`, runs `lint` + `build`
+(type-check) + `test`, then runs `npm publish --provenance`.
+
+> Ensure the repo has an `NPM_TOKEN` secret (a publish token with access to the
+> `@mcollina` scope). Provenance requires npm 9.6+ and the `id-token` permission
+> (already set in the workflow).
+>
+> The package publishes **TypeScript source** (the `src/**/*.ts` files) and is
+> consumed via native type stripping — there is no compiled JS artifact.
+
 ## Security notes
 
 - The salt is used **only** to defeat predictable bucket collisions. It is not a

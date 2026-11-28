@@ -60,7 +60,17 @@ API mirrors the built-ins: `get`, `set`, `has`, `delete`, `clear`, `size`,
 Runs on Node.js 22.6+ using native TypeScript **type stripping** (no build step):
 
 ```
-node --test
+npm test
+```
+
+## Linting
+
+Uses [neostandard](https://github.com/neostandard/neostandard) (ESLint, standard
+style, TS-aware):
+
+```
+npm run lint
+npm run lint:fix
 ```
 
 ## Security notes

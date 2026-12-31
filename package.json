@@ -1,5 +1,5 @@
 {
-  "name": "@mcollina/safe-map-set",
+  "name": "safe-map-set",
   "version": "0.1.0",
   "description": "DoS-resistant Map/Set wrappers that salt integer keys with an invertible per-instance XOR",
   "type": "module",
